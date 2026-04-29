@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeSpacePro — Privacy Policy / 隐私政策</title>
+  <meta name="description" content="FreeSpacePro Privacy Policy — FreeSpacePro does not collect any personal data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #1a1e2a;
+      --border: rgba(255,255,255,0.08);
+      --accent: #6c8fff;
+      --accent2: #a78bfa;
+      --text: #e8ecf4;
+      --muted: #8892a4;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    .hero {
+      padding: 80px 24px 60px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(108,143,255,0.15) 0%, transparent 70%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      background: rgba(108,143,255,0.15);
+      border: 1px solid rgba(108,143,255,0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
+    h1 span { background: linear-gradient(90deg, #6c8fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--muted); margin-top: 12px; }
+
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .lang-btn {
+      padding: 6px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, rgba(108,143,255,0.1), rgba(167,139,250,0.1));
+      border: 1px solid rgba(108,143,255,0.25);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 48px 0;
+    }
+    .summary-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-items { display: flex; flex-direction: column; gap: 10px; }
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .check { color: #4ade80; font-size: 1.1rem; flex-shrink: 0; }
+
+    /* Section */
+    .section { margin: 44px 0; }
+    .section-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2.section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+    p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+    ul { padding-left: 20px; color: var(--muted); font-size: 0.95rem; }
+    ul li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+
+    /* Last Updated */
+    .meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 44px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .meta-label { font-size: 0.85rem; color: var(--muted); }
+    .meta-val { font-size: 0.9rem; font-weight: 500; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lang toggle */
+    .lang-en { display: none; }
+    body.en .lang-zh { display: none; }
+    body.en .lang-en { display: block; }
+  </style>
+</head>
+<body class="zh">
+
+<div class="hero">
+  <div class="badge">Legal</div>
+  <h1><span>FreeSpacePro</span></h1>
+  <p class="hero-sub lang-zh">隐私政策 · Privacy Policy</p>
+  <p class="hero-sub lang-en">Privacy Policy</p>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('zh', this)">中文</button>
+    <button class="lang-btn" onclick="setLang('en', this)">English</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 一句话总结 -->
+  <div class="summary-card">
+    <h2>🔒 <span class="lang-zh">核心承诺</span><span class="lang-en">Our Commitment</span></h2>
+    <div class="summary-items">
+      <div class="summary-item">
+        <span class="check">✓</span>
+        <span class="lang-zh"><strong>不收集任何个人数据</strong>——FreeSpacePro 完全在您的设备本地运行</span>
+        <span class="lang-en"><strong>Zero data collection</strong> — FreeSpacePro runs entirely on your device</span>
+      </div>
+      <div class="summary-item">
+        <span class="check">✓</span>
+        <span class="lang-zh"><strong>不联网</strong>——应用不会向任何服务器发送任何信息</span>
+        <span class="lang-en"><strong>No internet access</strong> — the app sends no data to any server</span>
+      </div>
+      <div class="summary-item">
+        <span class="check">✓</span>
+        <span class="lang-zh"><strong>无第三方追踪</strong>——不集成任何分析、广告或崩溃收集 SDK</span>
+        <span class="lang-en"><strong>No third-party tracking</strong> — no analytics, ads, or crash reporting SDKs</span>
+      </div>
+      <div class="summary-item">
+        <span class="check">✓</span>
+        <span class="lang-zh"><strong>文件访问基于用户授权</strong>——仅访问您通过系统对话框主动选择的目录</span>
+        <span class="lang-en"><strong>Permission-based file access</strong> — only directories you explicitly select</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中文版 -->
+  <div class="lang-zh">
+    <div class="section">
+      <div class="section-num">第 1 条</div>
+      <h2 class="section-title">适用范围</h2>
+      <p>本隐私政策适用于 FreeSpacePro macOS 应用程序（以下简称"应用"）。使用本应用即表示您同意本政策。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 2 条</div>
+      <h2 class="section-title">我们收集的信息</h2>
+      <p><strong>我们不收集任何信息。</strong></p>
+      <p>FreeSpacePro 是一款纯本地工具，所有功能（磁盘扫描、文件分析、空间统计）均在您的设备上完成，我们不会收集、存储或传输任何以下内容：</p>
+      <ul>
+        <li>文件名、路径或内容</li>
+        <li>设备标识符或硬件信息</li>
+        <li>使用行为、操作记录</li>
+        <li>位置信息</li>
+        <li>任何可识别个人身份的信息</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 3 条</div>
+      <h2 class="section-title">文件系统访问</h2>
+      <p>应用访问您的文件系统仅限于以下场景：</p>
+      <ul>
+        <li>当您通过系统文件选择对话框主动选择目录时</li>
+        <li>分析已授权目录内的文件大小与结构</li>
+        <li>应您的请求将文件移入系统废纸篓</li>
+      </ul>
+      <p>您的授权路径会通过 macOS <strong>Security-Scoped Bookmark</strong> 机制安全保存在您的设备本地，仅供应用下次启动时复用，不会上传至任何外部位置。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 4 条</div>
+      <h2 class="section-title">网络使用</h2>
+      <p>FreeSpacePro <strong>不会主动连接互联网</strong>。应用不包含任何远程服务器通信、数据同步或在线分析功能。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 5 条</div>
+      <h2 class="section-title">第三方服务</h2>
+      <p>FreeSpacePro 不集成任何第三方分析平台（如 Firebase、Amplitude）、广告 SDK 或崩溃收集服务（如 Crashlytics、Sentry）。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 6 条</div>
+      <h2 class="section-title">儿童隐私</h2>
+      <p>本应用不面向 13 岁以下儿童，不会故意收集任何儿童的个人信息。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 7 条</div>
+      <h2 class="section-title">政策变更</h2>
+      <p>若本隐私政策发生变更，我们将在此页面更新内容并修改"最后更新日期"。建议您定期查看本页面。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">第 8 条</div>
+      <h2 class="section-title">联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+      <p><strong>电子邮件：</strong><a href="mailto:wjj2006@gmail.com" style="color: var(--accent)">wjj2006@gmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- English Version -->
+  <div class="lang-en" style="display:none">
+    <div class="section">
+      <div class="section-num">Section 1</div>
+      <h2 class="section-title">Scope</h2>
+      <p>This Privacy Policy applies to the FreeSpacePro macOS application ("the App"). By using the App, you agree to this policy.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 2</div>
+      <h2 class="section-title">Information We Collect</h2>
+      <p><strong>We collect no information whatsoever.</strong></p>
+      <p>FreeSpacePro is a fully local tool. All functionality — disk scanning, file analysis, space reporting — is performed on your device. We never collect, store, or transmit:</p>
+      <ul>
+        <li>File names, paths, or contents</li>
+        <li>Device identifiers or hardware information</li>
+        <li>Usage behavior or activity logs</li>
+        <li>Location data</li>
+        <li>Any personally identifiable information</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 3</div>
+      <h2 class="section-title">File System Access</h2>
+      <p>The App accesses your file system only when:</p>
+      <ul>
+        <li>You explicitly select a directory via the system file picker</li>
+        <li>Analyzing file sizes and structure within authorized directories</li>
+        <li>Moving files to the system Trash at your request</li>
+      </ul>
+      <p>Authorized paths are stored locally on your device using macOS <strong>Security-Scoped Bookmarks</strong> for convenience on subsequent launches. This data never leaves your device.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 4</div>
+      <h2 class="section-title">Network Usage</h2>
+      <p>FreeSpacePro <strong>does not connect to the internet</strong>. The App contains no remote server communication, data synchronization, or online analytics.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 5</div>
+      <h2 class="section-title">Third-Party Services</h2>
+      <p>FreeSpacePro does not integrate any third-party analytics (e.g., Firebase, Amplitude), advertising SDKs, or crash reporting services (e.g., Crashlytics, Sentry).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 6</div>
+      <h2 class="section-title">Children's Privacy</h2>
+      <p>This App is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 7</div>
+      <h2 class="section-title">Changes to This Policy</h2>
+      <p>If this Privacy Policy changes, we will update this page and revise the "Last Updated" date. We encourage you to review this page periodically.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">Section 8</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, please contact:</p>
+      <p><strong>Email:</strong> <a href="mailto:wjj2006@gmail.com" style="color: var(--accent)">wjj2006@gmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- Meta -->
+  <div class="meta">
+    <div>
+      <div class="meta-label lang-zh">最后更新</div>
+      <div class="meta-label lang-en">Last Updated</div>
+      <div class="meta-val">2025-04-29</div>
+    </div>
+    <div>
+      <div class="meta-label lang-zh">适用版本</div>
+      <div class="meta-label lang-en">App Version</div>
+      <div class="meta-val">FreeSpacePro 1.0.0+</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>
+    <a href="index.html" class="lang-zh">支持页面</a>
+    <a href="index.html" class="lang-en" style="display:none">Support</a>
+    &nbsp;·&nbsp; © 2025 FreeSpacePro &nbsp;·&nbsp;
+    <a href="mailto:wjj2006@gmail.com">wjj2006@gmail.com</a>
+  </p>
+</footer>
+
+<script>
+  function setLang(lang, btn) {
+    document.body.className = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.lang-zh').forEach(el => el.style.display = lang === 'zh' ? '' : 'none');
+    document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+  }
+</script>
+
+</body>
+</html>

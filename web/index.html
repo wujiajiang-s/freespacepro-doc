@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeSpacePro — Support</title>
+  <meta name="description" content="FreeSpacePro is a powerful disk cleaning tool for macOS. Get support, FAQs, and contact information here.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --bg2: #13161e;
+      --surface: #1a1e2a;
+      --border: rgba(255,255,255,0.08);
+      --accent: #6c8fff;
+      --accent2: #a78bfa;
+      --text: #e8ecf4;
+      --muted: #8892a4;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px 80px;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(108,143,255,0.18) 0%, transparent 70%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c8fff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .app-icon {
+      width: 96px; height: 96px;
+      background: linear-gradient(135deg, #6c8fff 0%, #a78bfa 100%);
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 60px rgba(108,143,255,0.35);
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+    h1 span { background: linear-gradient(90deg, #6c8fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--muted); font-size: 1.1rem; margin-top: 12px; }
+
+    /* ── LANG SWITCH ── */
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .lang-btn {
+      padding: 6px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ── CONTENT ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+    section { margin-top: 56px; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; }
+
+    /* ── FEATURE GRID ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(108,143,255,0.3); }
+    .card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq { display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    details[open] { border-color: rgba(108,143,255,0.3); }
+    summary {
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: '+'; font-size: 1.2rem; color: var(--accent); transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-body { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(108,143,255,0.12) 0%, rgba(167,139,250,0.12) 100%);
+      border: 1px solid rgba(108,143,255,0.25);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+    }
+    .contact-box h2 { margin-bottom: 8px; }
+    .contact-box p { color: var(--muted); margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 100px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 24px rgba(108,143,255,0.3);
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── LANG TOGGLE ── */
+    .zh, .en { display: block; }
+    body.en .zh { display: none; }
+    body.en .en { display: block; }
+    body.zh .en { display: none; }
+    body.zh .zh { display: block; }
+  </style>
+</head>
+<body class="zh">
+
+<div class="hero">
+  <div class="app-icon">🧹</div>
+  <h1><span>FreeSpacePro</span></h1>
+  <p class="hero-sub zh">macOS 磁盘清理工具 — 释放磁盘空间，让 Mac 焕然一新</p>
+  <p class="hero-sub en" style="display:none">The smart disk cleaner for macOS — free up space and keep your Mac fast</p>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Features -->
+  <section>
+    <div class="section-label zh">核心功能</div>
+    <div class="section-label en" style="display:none">Features</div>
+    <h2 class="zh">强大的磁盘清理功能</h2>
+    <h2 class="en" style="display:none">Powerful Disk Cleaning</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3 class="zh">磁盘概览</h3>
+        <h3 class="en" style="display:none">Disk Overview</h3>
+        <p class="zh">实时显示磁盘使用率，直观的图表让空间占用一目了然</p>
+        <p class="en" style="display:none">Real-time disk usage visualization with intuitive charts</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3 class="zh">深度目录扫描</h3>
+        <h3 class="en" style="display:none">Deep Directory Scan</h3>
+        <p class="zh">原生 Swift 扫描引擎，高速遍历目录，精准分析文件占用</p>
+        <p class="en" style="display:none">Native Swift scan engine for blazing-fast directory analysis</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📁</div>
+        <h3 class="zh">大文件查找</h3>
+        <h3 class="en" style="display:none">Large File Finder</h3>
+        <p class="zh">快速定位超大文件，一键在 Finder 中显示或安全删除</p>
+        <p class="en" style="display:none">Quickly locate large files and remove them safely</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3 class="zh">隐私优先</h3>
+        <h3 class="en" style="display:none">Privacy First</h3>
+        <p class="zh">完全本地运行，不联网，不上传任何数据</p>
+        <p class="en" style="display:none">Fully local — no internet connection, no data collection</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="section-label zh">常见问题</div>
+    <div class="section-label en" style="display:none">FAQ</div>
+    <h2 class="zh">常见问题解答</h2>
+    <h2 class="en" style="display:none">Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary class="zh">FreeSpacePro 会上传我的文件数据吗？</summary>
+        <summary class="en" style="display:none">Does FreeSpacePro upload my data?</summary>
+        <div class="faq-body zh">不会。FreeSpacePro 完全在本地运行，不会联网，不收集、不上传任何文件信息或个人数据。</div>
+        <div class="faq-body en" style="display:none">No. FreeSpacePro runs entirely offline and never collects or uploads any file data or personal information.</div>
+      </details>
+      <details>
+        <summary class="zh">为什么需要授权才能扫描文件夹？</summary>
+        <summary class="en" style="display:none">Why does it ask for folder permission?</summary>
+        <div class="faq-body zh">macOS 的沙箱机制要求 App 必须经过用户明确授权才能访问文件系统。您选择的目录权限会通过 Security-Scoped Bookmark 安全保存，下次启动无需重复授权。</div>
+        <div class="faq-body en" style="display:none">macOS sandbox requires explicit user permission to access the file system. Your authorized folders are saved securely via Security-Scoped Bookmarks — no need to re-authorize on next launch.</div>
+      </details>
+      <details>
+        <summary class="zh">扫描速度很慢怎么办？</summary>
+        <summary class="en" style="display:none">The scan seems slow. What can I do?</summary>
+        <div class="faq-body zh">对于包含大量小文件的目录（如 node_modules、.git），扫描耗时较长属于正常现象。建议选择具体的子目录而非整个根目录进行扫描。</div>
+        <div class="faq-body en" style="display:none">Directories with millions of small files (like node_modules or .git) naturally take longer. Try scanning specific subdirectories instead of the entire drive root.</div>
+      </details>
+      <details>
+        <summary class="zh">删除的文件能恢复吗？</summary>
+        <summary class="en" style="display:none">Can deleted files be recovered?</summary>
+        <div class="faq-body zh">FreeSpacePro 的删除操作会将文件移入系统废纸篓，您可以在废纸篓中手动恢复文件，清空废纸篓后则无法恢复。请谨慎操作。</div>
+        <div class="faq-body en" style="display:none">FreeSpacePro moves files to the system Trash. You can restore them from Trash before emptying it. Once Trash is emptied, recovery is not possible. Please proceed with caution.</div>
+      </details>
+      <details>
+        <summary class="zh">支持哪些 macOS 版本？</summary>
+        <summary class="en" style="display:none">Which macOS versions are supported?</summary>
+        <div class="faq-body zh">FreeSpacePro 支持 macOS 12 Monterey 及更高版本，同时支持 Apple Silicon (M 系列) 和 Intel 芯片。</div>
+        <div class="faq-body en" style="display:none">FreeSpacePro supports macOS 12 Monterey and later, on both Apple Silicon (M-series) and Intel Macs.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <div class="contact-box">
+      <div style="font-size:2.5rem;margin-bottom:16px">✉️</div>
+      <h2 class="zh">需要帮助？</h2>
+      <h2 class="en" style="display:none">Need Help?</h2>
+      <p class="zh">如果您遇到任何问题或有功能建议，欢迎发邮件联系我们，我们会在 1–2 个工作日内回复。</p>
+      <p class="en" style="display:none">If you have any questions or feature requests, feel free to reach out. We typically respond within 1–2 business days.</p>
+      <a href="mailto:wjj2006@gmail.com" class="btn">wjj2006@gmail.com</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>
+    <a href="privacy.html" class="zh">隐私政策</a>
+    <a href="privacy.html" class="en" style="display:none">Privacy Policy</a>
+    &nbsp;·&nbsp; © 2025 FreeSpacePro &nbsp;·&nbsp;
+    <span class="zh">联系：</span><span class="en" style="display:none">Contact: </span>
+    <a href="mailto:wjj2006@gmail.com">wjj2006@gmail.com</a>
+  </p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.zh, .en').forEach(el => {
+      el.style.display = el.classList.contains(lang) ? 'block' : 'none';
+    });
+  }
+  // Init display
+  document.querySelectorAll('.zh').forEach(el => el.style.display = 'block');
+  document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+</script>
+
+</body>
+</html>
